@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Generator Sebar Undangan WhatsApp</title>
+  <title>Generator Sebar Undangan WhatsApp - Pleasure.in</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- SheetJS untuk baca & buat file Excel (.xlsx / .csv) langsung di browser -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
@@ -19,63 +21,62 @@
           },
           colors: {
             sage: {
-              50: '#eef3ef',
-              100: '#dfe8e1',
-              200: '#c3d3c7',
+              50: '#f2f6f3',
+              100: '#e2ebe4',
+              200: '#c7d7cb',
               500: '#5f7a68',
-              600: '#4b6353',
-              700: '#3b4f42',
+              600: '#496151',
+              700: '#35483b',
             },
-            cream: '#f5f2eb',
-            mist: '#e7ede8',
-            ink: '#242b26',
-            muted: '#647067',
+            cream: '#f8f5ee',
+            ink: '#222924',
+            muted: '#5e6b62',
           }
         }
       }
     }
   </script>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-cream to-mist text-ink font-sans antialiased px-3.5 py-6 pb-20">
+<body class="min-h-screen bg-gradient-to-br from-cream via-sage-50 to-sage-100 text-ink font-sans antialiased pb-24">
 
-  <div class="max-w-2xl mx-auto">
+  <div class="max-w-3xl mx-auto px-3.5 sm:px-5 pt-5 sm:pt-8">
     <!-- Header -->
-    <header class="text-center mb-6">
-      <span class="inline-block bg-sage-50 text-sage-500 text-xs font-semibold px-3.5 py-1.5 rounded-full border border-sage-500/20 mb-2">
-        Dashboard Kirim Undangan
+    <header class="text-center mb-5 sm:mb-7">
+      <span class="inline-block bg-sage-500/15 text-sage-700 text-[11px] font-extrabold tracking-widest uppercase px-3.5 py-1 rounded-full mb-2">
+        Pleasure.in • Wedding Tools
       </span>
-      <h1 class="text-2xl sm:text-3xl font-bold text-ink tracking-tight mb-1">
-        Sebar Undangan WhatsApp
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight">
+        Generator Sebar Undangan WA
       </h1>
-      <p class="text-sm text-muted">
-        Buat link personal &amp; kirim undangan langsung lewat WhatsApp Anda
+      <p class="text-xs sm:text-sm text-muted mt-1.5 max-w-lg mx-auto">
+        Isi nama pengantin, link undangan, dan daftar tamu. Klik <strong>Kirim WA</strong> untuk otomatis menyalin seluruh teks pesan dan membuka WhatsApp.
       </p>
     </header>
 
-    <!-- STEP 1: Link & Template -->
-    <section class="bg-white/85 backdrop-blur-md border border-sage-500/20 rounded-2xl p-4 sm:p-5 mb-4 shadow-sm">
+    <!-- STEP 1: Pengaturan Nama Pengantin, Link & Template -->
+    <section class="bg-white/90 backdrop-blur-md border border-sage-500/20 rounded-2xl p-4 sm:p-5 mb-4 shadow-sm">
       <div class="flex items-center justify-between gap-2 mb-3.5">
         <h2 class="text-base font-bold flex items-center gap-2">
           <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-sage-500 text-white text-xs font-bold shrink-0">1</span>
-          Link Undangan &amp; Teks Pengantar
+          Detail Undangan &amp; Template Pesan
         </h2>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3.5">
-        <div class="sm:col-span-2">
-          <label for="baseUrl" class="block text-xs font-semibold text-muted mb-1.5">
-            Link Utama Undangan
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3.5">
+        <div>
+          <label for="coupleName" class="block text-xs font-semibold text-muted mb-1.5">
+            Nama Pengantin
           </label>
           <input
-            type="url"
-            id="baseUrl"
-            placeholder="https://pleasurein.my.id/romeo-juliet/"
+            type="text"
+            id="coupleName"
+            placeholder="Fahri & Husni"
             class="w-full px-3.5 py-2.5 text-sm bg-white border border-sage-500/25 rounded-xl focus:outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-500/15 transition"
           />
         </div>
         <div>
           <label for="paramKey" class="block text-xs font-semibold text-muted mb-1.5">
-            Parameter Nama
+            Parameter Nama di Link
           </label>
           <select
             id="paramKey"
@@ -89,24 +90,42 @@
         </div>
       </div>
 
+      <div class="mb-3.5">
+        <label for="baseUrl" class="block text-xs font-semibold text-muted mb-1.5">
+          Link Utama Undangan
+        </label>
+        <input
+          type="url"
+          id="baseUrl"
+          placeholder="https://gues.pleasurein.my.id/fahri-husni"
+          class="w-full px-3.5 py-2.5 text-sm bg-white border border-sage-500/25 rounded-xl focus:outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-500/15 transition"
+        />
+      </div>
+
       <label for="msgTemplate" class="block text-xs font-semibold text-muted mb-1.5">
         Template Pesan WhatsApp
       </label>
       <textarea
         id="msgTemplate"
-        rows="7"
+        rows="13"
         class="w-full px-3.5 py-2.5 text-sm bg-white border border-sage-500/25 rounded-xl focus:outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-500/15 transition resize-y"
       >Kepada Yth.
-Bapak/Ibu/Saudara/i *{{nama}}*
+Bapak/Ibu/Saudara/i
+*{{nama}}*
+di tempat
 
-Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberikan doa restu pada acara pernikahan kami.
+Assalamu’alaikum Warahmatullahi Wabarakatuh
 
-Info lengkap acara &amp; lokasi dapat diakses melalui tautan berikut:
+Dengan hormat, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan:
+
+*{{pengantin}}*
+
+Detail lengkap mengenai informasi acara dapat diakses melalui undangan digital berikut:
 {{link}}
 
-Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.
+Besar harapan kami atas kehadiran serta doa restu yang diberikan. Atas perhatian dan kehadirannya, kami ucapkan terima kasih.
 
-Terima kasih.</textarea>
+Wassalamu’alaikum Warahmatullahi Wabarakatuh</textarea>
 
       <!-- Variable Chips -->
       <div class="flex flex-wrap items-center gap-2 mt-2.5">
@@ -119,6 +138,13 @@ Terima kasih.</textarea>
         </button>
         <button
           type="button"
+          onclick="insertVar('{{pengantin}}')"
+          class="bg-sage-50 hover:bg-sage-100 border border-sage-500/25 text-sage-600 text-xs font-semibold px-3 py-1.5 rounded-lg transition cursor-pointer"
+        >
+          + Sisipkan {{pengantin}}
+        </button>
+        <button
+          type="button"
           onclick="insertVar('{{link}}')"
           class="bg-sage-50 hover:bg-sage-100 border border-sage-500/25 text-sage-600 text-xs font-semibold px-3 py-1.5 rounded-lg transition cursor-pointer"
         >
@@ -126,7 +152,7 @@ Terima kasih.</textarea>
         </button>
       </div>
       <p class="text-xs text-muted mt-2">
-        Variabel <strong class="text-ink">{{nama}}</strong> dan <strong class="text-ink">{{link}}</strong> otomatis menyesuaikan tiap tamu.
+        Variabel <strong class="text-ink">{{nama}}</strong>, <strong class="text-ink">{{pengantin}}</strong>, dan <strong class="text-ink">{{link}}</strong> otomatis menyesuaikan tiap tamu.
       </p>
 
       <!-- Live Preview Box -->
@@ -139,69 +165,157 @@ Terima kasih.</textarea>
       </div>
     </section>
 
-    <!-- STEP 2: Input Tamu -->
-    <section class="bg-white/85 backdrop-blur-md border border-sage-500/20 rounded-2xl p-4 sm:p-5 mb-4 shadow-sm">
+    <!-- STEP 2: Upload Sheet atau Input Manual -->
+    <section class="bg-white/90 backdrop-blur-md border border-sage-500/20 rounded-2xl p-4 sm:p-5 mb-4 shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
         <h2 class="text-base font-bold flex items-center gap-2">
           <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-sage-500 text-white text-xs font-bold shrink-0">2</span>
-          Masukkan Daftar Nama Tamu
+          Masukkan Data Tamu
         </h2>
-        <button
-          type="button"
-          onclick="fillSampleGuests()"
-          class="bg-sage-50 hover:bg-sage-100 text-sage-600 border border-sage-500/25 text-xs font-semibold px-3 py-1.5 rounded-xl transition cursor-pointer"
-        >
-          ✨ Isi Contoh Tamu
-        </button>
+        <!-- Mode Switcher Tabs -->
+        <div class="inline-flex bg-sage-50 p-1 rounded-xl border border-sage-500/15">
+          <button
+            type="button"
+            id="tabUploadBtn"
+            onclick="switchInputMode('upload')"
+            class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-white text-sage-700 shadow-xs"
+          >
+            📊 Upload Sheet
+          </button>
+          <button
+            type="button"
+            id="tabManualBtn"
+            onclick="switchInputMode('manual')"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-muted hover:text-ink"
+          >
+            ✍️ Ketik / Paste
+          </button>
+        </div>
       </div>
 
-      <label for="guestInput" class="block text-xs font-semibold text-muted mb-1.5">
-        Tulis atau paste daftar nama (1 nama per baris)
-      </label>
-      <textarea
-        id="guestInput"
-        rows="4"
-        placeholder="Contoh:&#10;Budi Santoso &amp; Keluarga&#10;Siti Aminah&#10;Keluarga Besar Bpk. Hendra&#10;Rina Wijaya | 081234567890"
-        class="w-full px-3.5 py-2.5 text-sm bg-white border border-sage-500/25 rounded-xl focus:outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-500/15 transition resize-y"
-      ></textarea>
-      <p class="text-xs text-muted mt-1.5">
-        Opsional: Tambahkan <strong class="text-ink">| NomorWA</strong> jika ingin langsung membuka chat ke nomor tujuan. Jika tanpa nomor, WA akan membuka daftar kontak untuk dipilih.
-      </p>
+      <!-- MODE 1: Upload Excel / CSV -->
+      <div id="modeUploadPanel">
+        <div class="bg-sage-50/80 border border-sage-500/15 rounded-xl p-3 mb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div class="text-xs text-muted leading-relaxed">
+            Format sheet: <strong class="text-ink">Kolom 1 (A) = Nama Tamu</strong> dan <strong class="text-ink">Kolom 2 (B) = Nomor WA</strong> diawali <code class="bg-white px-1.5 py-0.5 rounded border border-sage-500/20 text-sage-700 font-semibold">628...</code> (opsional).
+          </div>
+          <button
+            type="button"
+            onclick="downloadSampleTemplate()"
+            class="shrink-0 inline-flex items-center justify-center gap-1.5 bg-white hover:bg-sage-100 text-sage-700 border border-sage-500/25 text-xs font-bold px-3 py-2 rounded-xl transition cursor-pointer shadow-2xs"
+          >
+            📥 Download Template Excel
+          </button>
+        </div>
 
-      <div class="mt-3.5">
-        <button
-          type="button"
-          onclick="addGuests()"
-          class="w-full bg-sage-500 hover:bg-sage-600 active:scale-[0.99] text-white font-semibold text-sm py-3 px-4 rounded-xl shadow-sm transition cursor-pointer"
+        <!-- Dropzone -->
+        <label
+          for="sheetFileInput"
+          id="dropZone"
+          class="flex flex-col items-center justify-center text-center border-2 border-dashed border-sage-500/35 hover:border-sage-500 bg-white/70 hover:bg-sage-50/50 rounded-2xl p-6 cursor-pointer transition"
         >
-          + Buat Daftar Kirim
-        </button>
+          <div class="w-11 h-11 rounded-full bg-sage-50 text-sage-600 flex items-center justify-center text-xl mb-2 border border-sage-500/20">
+            📄
+          </div>
+          <p class="text-sm font-bold text-ink">Pilih atau seret file Excel / CSV ke sini</p>
+          <p class="text-xs text-muted mt-1">Mendukung format <strong>.xlsx</strong>, <strong>.xls</strong>, dan <strong>.csv</strong></p>
+          <input
+            type="file"
+            id="sheetFileInput"
+            accept=".xlsx,.xls,.csv"
+            class="hidden"
+            onchange="handleFileSelect(event)"
+          />
+        </label>
+      </div>
+
+      <!-- MODE 2: Manual Paste -->
+      <div id="modeManualPanel" class="hidden">
+        <div class="flex items-center justify-between mb-1.5">
+          <label for="guestInput" class="block text-xs font-semibold text-muted">
+            Tulis atau paste daftar nama (1 tamu per baris)
+          </label>
+          <button
+            type="button"
+            onclick="fillSampleGuests()"
+            class="bg-sage-50 hover:bg-sage-100 text-sage-600 border border-sage-500/25 text-xs font-semibold px-2.5 py-1 rounded-lg transition cursor-pointer"
+          >
+            ✨ Isi Contoh Data
+          </button>
+        </div>
+        <textarea
+          id="guestInput"
+          rows="4"
+          placeholder="Contoh:&#10;Budi Santoso &amp; Keluarga | 6281234567890&#10;Siti Aminah | 6285712345678&#10;Keluarga Besar Bpk. Hendra"
+          class="w-full px-3.5 py-2.5 text-sm bg-white border border-sage-500/25 rounded-xl focus:outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-500/15 transition resize-y"
+        ></textarea>
+        <p class="text-xs text-muted mt-1.5">
+          Gunakan pemisah <strong class="text-ink">| 628...</strong> untuk nomor WA tujuan. Jika tanpa nomor, WA akan membuka daftar kontak di HP Anda.
+        </p>
+
+        <div class="mt-3.5">
+          <button
+            type="button"
+            onclick="addGuests()"
+            class="w-full bg-sage-500 hover:bg-sage-600 active:scale-[0.99] text-white font-semibold text-sm py-3 px-4 rounded-xl shadow-sm transition cursor-pointer"
+          >
+            + Tambahkan ke Daftar Kirim
+          </button>
+        </div>
       </div>
     </section>
 
-    <!-- STEP 3: Daftar Kirim -->
-    <section class="bg-white/85 backdrop-blur-md border border-sage-500/20 rounded-2xl p-4 sm:p-5 shadow-sm">
-      <div class="flex items-center justify-between gap-2 mb-3.5">
+    <!-- STEP 3: Daftar Kirim & Download Sheet Hasil -->
+    <section class="bg-white/90 backdrop-blur-md border border-sage-500/20 rounded-2xl p-4 sm:p-5 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
         <h2 class="text-base font-bold flex items-center gap-2">
           <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-sage-500 text-white text-xs font-bold shrink-0">3</span>
-          Daftar Tamu Siap Kirim
+          Daftar Tamu &amp; Kirim Undangan
         </h2>
-        <button
-          type="button"
-          onclick="toggleConfirmClear()"
-          class="text-xs font-semibold text-red-600 hover:text-red-700 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition cursor-pointer"
-        >
-          Hapus Semua
-        </button>
+        <div class="flex items-center gap-1.5">
+          <button
+            type="button"
+            onclick="resetAllSentStatus()"
+            class="text-xs font-semibold text-muted hover:text-ink hover:bg-sage-50 px-2.5 py-1.5 rounded-lg transition cursor-pointer"
+          >
+            Reset Status
+          </button>
+          <button
+            type="button"
+            onclick="toggleConfirmClear()"
+            class="text-xs font-semibold text-red-600 hover:text-red-700 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition cursor-pointer"
+          >
+            Hapus Semua
+          </button>
+        </div>
       </div>
 
-      <!-- Inline Confirmation Bar (No confirm() dialog used) -->
+      <!-- Inline Confirmation Bar -->
       <div id="clearConfirmBar" class="hidden mb-3 p-3 bg-red-50 border border-red-200 rounded-xl flex items-center justify-between gap-2 text-xs">
         <span class="text-red-800 font-medium">Yakin hapus semua daftar tamu ini?</span>
         <div class="flex items-center gap-1.5 shrink-0">
           <button type="button" onclick="confirmClearAll()" class="bg-red-600 hover:bg-red-700 text-white font-semibold px-3 py-1.5 rounded-lg cursor-pointer">Ya, Hapus</button>
           <button type="button" onclick="toggleConfirmClear(false)" class="bg-white border border-red-200 text-red-700 font-semibold px-2.5 py-1.5 rounded-lg cursor-pointer">Batal</button>
         </div>
+      </div>
+
+      <!-- Download Excel Output Banner -->
+      <div class="mb-3.5 p-3.5 rounded-2xl bg-gradient-to-r from-sage-500 to-sage-600 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+        <div>
+          <div class="text-sm font-bold flex items-center gap-1.5">
+            <span>📑 Download Sheet dengan Link WA</span>
+          </div>
+          <p class="text-xs text-white/90 mt-0.5">
+            Unduh file Excel (.xlsx) berisi <strong>Link Undangan</strong> &amp; <strong>Link Klik Kirim WA</strong> yang siap diklik dari HP/laptop.
+          </p>
+        </div>
+        <button
+          type="button"
+          onclick="downloadResultExcel()"
+          class="shrink-0 bg-white hover:bg-cream text-sage-700 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-xs transition cursor-pointer flex items-center justify-center gap-1.5"
+        >
+          ⬇️ Download Excel
+        </button>
       </div>
 
       <!-- Stats Bar -->
@@ -211,21 +325,26 @@ Terima kasih.</textarea>
         <span>Belum: <strong id="pendingCount" class="text-amber-700">0</strong></span>
       </div>
 
-      <!-- Search Filter -->
-      <div class="mb-3">
+      <!-- Search & Filter Pills -->
+      <div class="flex flex-col sm:flex-row gap-2 mb-3">
         <input
           type="text"
           id="searchInput"
-          placeholder="Cari nama tamu..."
+          placeholder="Cari nama atau nomor tamu..."
           oninput="renderGuests()"
-          class="w-full px-3.5 py-2.5 text-sm bg-white border border-sage-500/25 rounded-xl focus:outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-500/15 transition"
+          class="flex-1 px-3.5 py-2.5 text-sm bg-white border border-sage-500/25 rounded-xl focus:outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-500/15 transition"
         />
+        <div class="inline-flex bg-sage-50 p-1 rounded-xl border border-sage-500/15 shrink-0 self-start sm:self-auto">
+          <button type="button" id="filterAll" onclick="setStatusFilter('all')" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-sage-700 shadow-2xs cursor-pointer transition">Semua</button>
+          <button type="button" id="filterPending" onclick="setStatusFilter('pending')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-muted hover:text-ink cursor-pointer transition">Belum</button>
+          <button type="button" id="filterSent" onclick="setStatusFilter('sent')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-muted hover:text-ink cursor-pointer transition">Terkirim</button>
+        </div>
       </div>
 
       <!-- Guest List -->
       <div id="guestList" class="flex flex-col gap-2.5">
         <div class="text-center py-8 px-4 text-muted text-sm">
-          Belum ada daftar tamu. Silakan masukkan nama tamu di langkah 2 atau klik <strong>Isi Contoh Tamu</strong>.
+          Belum ada daftar tamu. Silakan <strong>Upload Sheet (.xlsx / .csv)</strong> atau pilih tab <strong>Ketik / Paste</strong> di langkah 2.
         </div>
       </div>
     </section>
@@ -240,16 +359,18 @@ Terima kasih.</textarea>
   </div>
 
   <script>
-    const STORAGE_KEY = 'wa_invite_sender_v2';
+    const STORAGE_KEY = 'wa_invite_sender_v4';
 
     let state = {
+      coupleName: '',
       baseUrl: '',
       paramKey: 'to',
       template: '',
       guests: []
     };
 
-    // Load state from localStorage & URL query parameters
+    let currentStatusFilter = 'all';
+
     function loadState() {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
@@ -261,39 +382,33 @@ Terima kasih.</textarea>
         }
       }
 
-      // Check URL query overrides e.g. ?url=https://...&param=u
       const urlParams = new URLSearchParams(window.location.search);
-      if (urlParams.get('url')) {
-        state.baseUrl = urlParams.get('url');
-      }
+      if (urlParams.get('couple')) state.coupleName = urlParams.get('couple');
+      if (urlParams.get('url')) state.baseUrl = urlParams.get('url');
       if (urlParams.get('param')) {
         const p = urlParams.get('param');
-        if (['to', 'u', 'guest', 'kepada'].includes(p)) {
-          state.paramKey = p;
-        }
+        if (['to', 'u', 'guest', 'kepada'].includes(p)) state.paramKey = p;
       }
 
+      if (state.coupleName) document.getElementById('coupleName').value = state.coupleName;
       if (state.baseUrl) document.getElementById('baseUrl').value = state.baseUrl;
       if (state.paramKey) document.getElementById('paramKey').value = state.paramKey;
       if (state.template) document.getElementById('msgTemplate').value = state.template;
 
       updateLivePreview();
       renderGuests();
+      setupDragAndDrop();
     }
 
     function saveState() {
+      state.coupleName = document.getElementById('coupleName').value.trim();
       state.baseUrl = document.getElementById('baseUrl').value.trim();
       state.paramKey = document.getElementById('paramKey').value;
       state.template = document.getElementById('msgTemplate').value;
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.error('Failed to save state:', e);
-      }
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    // Auto-save settings and refresh live preview on input
-    ['baseUrl', 'paramKey', 'msgTemplate'].forEach(id => {
+    ['coupleName', 'baseUrl', 'paramKey', 'msgTemplate'].forEach(id => {
       document.getElementById(id).addEventListener('input', () => {
         saveState();
         updateLivePreview();
@@ -301,22 +416,28 @@ Terima kasih.</textarea>
       });
     });
 
-    function insertVar(variable) {
-      const textarea = document.getElementById('msgTemplate');
-      const start = textarea.selectionStart;
-      const end = textarea.selectionEnd;
-      const text = textarea.value;
-      textarea.value = text.substring(0, start) + variable + text.substring(end);
-      textarea.focus();
-      textarea.selectionStart = textarea.selectionEnd = start + variable.length;
-      saveState();
-      updateLivePreview();
-      renderGuests();
+    function switchInputMode(mode) {
+      const uploadPanel = document.getElementById('modeUploadPanel');
+      const manualPanel = document.getElementById('modeManualPanel');
+      const tabUpload = document.getElementById('tabUploadBtn');
+      const tabManual = document.getElementById('tabManualBtn');
+
+      if (mode === 'upload') {
+        uploadPanel.classList.remove('hidden');
+        manualPanel.classList.add('hidden');
+        tabUpload.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-white text-sage-700 shadow-xs';
+        tabManual.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-muted hover:text-ink';
+      } else {
+        uploadPanel.classList.add('hidden');
+        manualPanel.classList.remove('hidden');
+        tabManual.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-white text-sage-700 shadow-xs';
+        tabUpload.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer text-muted hover:text-ink';
+      }
     }
 
-    function formatPhone(raw) {
-      if (!raw) return '';
-      let digits = raw.replace(/\D/g, '');
+    function normalizePhone(rawPhone) {
+      if (!rawPhone) return '';
+      let digits = String(rawPhone).replace(/[^0-9]/g, '');
       if (!digits) return '';
       if (digits.startsWith('0')) {
         digits = '62' + digits.slice(1);
@@ -326,39 +447,35 @@ Terima kasih.</textarea>
       return digits;
     }
 
-    function fillSampleGuests() {
-      const sampleText = [
-        'Budi Santoso & Keluarga',
-        'Rina Wijaya | 081234567890',
-        'Keluarga Besar Bpk. Hendra',
-        'Dr. Anisa Putri, Sp.A | 085712345678'
-      ].join('\n');
-      document.getElementById('guestInput').value = sampleText;
-      showToast('Contoh daftar tamu diisi');
+    function generateId() {
+      return Date.now().toString(36) + Math.random().toString(36).substring(2, 7);
+    }
+
+    function parseLine(line) {
+      const parts = line.split(/[|\t;]/);
+      const name = (parts[0] || '').trim();
+      const phone = normalizePhone(parts[1] || '');
+      return { name, phone };
     }
 
     function addGuests() {
       const raw = document.getElementById('guestInput').value;
       const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-
-      if (!lines.length) {
+      if (lines.length === 0) {
         showToast('Masukkan minimal 1 nama tamu');
         return;
       }
 
-      let addedCount = 0;
+      let added = 0;
       lines.forEach(line => {
-        const parts = line.split('|');
-        const name = parts[0].trim();
-        const phone = parts[1] ? formatPhone(parts[1]) : '';
-        if (name) {
-          state.guests.push({
-            id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
-            name,
-            phone,
-            sent: false
-          });
-          addedCount++;
+        const { name, phone } = parseLine(line);
+        if (!name) return;
+        const exists = state.guests.some(
+          g => g.name.toLowerCase() === name.toLowerCase() && g.phone === phone
+        );
+        if (!exists) {
+          state.guests.push({ id: generateId(), name, phone, sent: false });
+          added++;
         }
       });
 
@@ -366,12 +483,184 @@ Terima kasih.</textarea>
       saveState();
       updateLivePreview();
       renderGuests();
-      showToast(`${addedCount} tamu ditambahkan`);
+      showToast(`${added} tamu ditambahkan ke daftar`);
+    }
+
+    function fillSampleGuests() {
+      document.getElementById('guestInput').value =
+        'Budi Santoso & Keluarga | 6281234567890\n' +
+        'Siti Aminah | 6285712345678\n' +
+        'Keluarga Besar Bpk. Hendra';
+    }
+
+    function setupDragAndDrop() {
+      const dropZone = document.getElementById('dropZone');
+      if (!dropZone) return;
+
+      ['dragenter', 'dragover'].forEach(evtName => {
+        dropZone.addEventListener(evtName, e => {
+          e.preventDefault();
+          dropZone.classList.add('border-sage-500', 'bg-sage-50');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach(evtName => {
+        dropZone.addEventListener(evtName, e => {
+          e.preventDefault();
+          dropZone.classList.remove('border-sage-500', 'bg-sage-50');
+        });
+      });
+
+      dropZone.addEventListener('drop', e => {
+        const files = e.dataTransfer.files;
+        if (files && files.length > 0) processSheetFile(files[0]);
+      });
+    }
+
+    function handleFileSelect(event) {
+      const file = event.target.files[0];
+      if (file) {
+        processSheetFile(file);
+        event.target.value = '';
+      }
+    }
+
+    function processSheetFile(file) {
+      if (typeof XLSX === 'undefined') {
+        showToast('Library Excel belum termuat, periksa koneksi internet');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSX.read(data, { type: 'array' });
+          const firstSheetName = workbook.SheetNames[0];
+          const worksheet = workbook.Sheets[firstSheetName];
+          const rows = XLSX.utils.sheet_to_json(worksheet, { header: 1, defval: '' });
+
+          if (!rows || rows.length === 0) {
+            showToast('File kosong atau tidak terbaca');
+            return;
+          }
+
+          let added = 0;
+          rows.forEach((row, index) => {
+            const colA = String(row[0] || '').trim();
+            const colB = String(row[1] || '').trim();
+            if (!colA) return;
+
+            if (index === 0 && /^(nama|name|tamu|guest)/i.test(colA)) {
+              return;
+            }
+
+            const phone = normalizePhone(colB);
+            const exists = state.guests.some(
+              g => g.name.toLowerCase() === colA.toLowerCase() && g.phone === phone
+            );
+            if (!exists) {
+              state.guests.push({ id: generateId(), name: colA, phone, sent: false });
+              added++;
+            }
+          });
+
+          saveState();
+          updateLivePreview();
+          renderGuests();
+          showToast(`Berhasil impor ${added} tamu dari ${file.name}`);
+        } catch (err) {
+          console.error('Error parsing spreadsheet:', err);
+          showToast('Gagal membaca file Excel/CSV');
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function downloadSampleTemplate() {
+      if (typeof XLSX === 'undefined') {
+        showToast('Library Excel belum termuat');
+        return;
+      }
+      const wsData = [
+        ['Nama Tamu', 'Nomor WA (628...)'],
+        ['Budi Santoso & Keluarga', '6281234567890'],
+        ['Siti Aminah', '6285712345678'],
+        ['Keluarga Besar Bpk. Hendra', '']
+      ];
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.aoa_to_sheet(wsData);
+      ws['!cols'] = [{ wch: 30 }, { wch: 22 }];
+      XLSX.utils.book_append_sheet(wb, ws, 'Template Tamu');
+      XLSX.writeFile(wb, 'Template-Daftar-Tamu-WA.xlsx');
+      showToast('Template Excel berhasil diunduh');
+    }
+
+    function downloadResultExcel() {
+      if (state.guests.length === 0) {
+        showToast('Daftar tamu masih kosong');
+        return;
+      }
+      if (typeof XLSX === 'undefined') {
+        showToast('Library Excel belum termuat');
+        return;
+      }
+
+      const wsData = [
+        ['No', 'Nama Tamu', 'Nomor WA', 'Link Undangan Personal', 'Link Klik Kirim WA', 'Status']
+      ];
+
+      state.guests.forEach((g, idx) => {
+        const inviteUrl = buildInviteLink(g.name);
+        const waDirectUrl = buildWhatsAppDirectUrl(g);
+        wsData.push([
+          idx + 1,
+          g.name,
+          g.phone || '-',
+          inviteUrl,
+          waDirectUrl,
+          g.sent ? 'Terkirim' : 'Belum'
+        ]);
+      });
+
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.aoa_to_sheet(wsData);
+
+      for (let r = 1; r <= state.guests.length; r++) {
+        const invCell = XLSX.utils.encode_cell({ r, c: 3 });
+        const waCell = XLSX.utils.encode_cell({ r, c: 4 });
+        if (ws[invCell]) ws[invCell].l = { Target: ws[invCell].v, Tooltip: 'Buka Undangan' };
+        if (ws[waCell]) ws[waCell].l = { Target: ws[waCell].v, Tooltip: 'Klik untuk Kirim WA' };
+      }
+
+      ws['!cols'] = [
+        { wch: 5 },
+        { wch: 28 },
+        { wch: 18 },
+        { wch: 45 },
+        { wch: 55 },
+        { wch: 12 }
+      ];
+
+      XLSX.utils.book_append_sheet(wb, ws, 'Daftar Sebar WA');
+      XLSX.writeFile(wb, 'Daftar-Undangan-WA-Siap-Kirim.xlsx');
+      showToast('Sheet hasil berhasil diunduh!');
+    }
+
+    function insertVar(token) {
+      const textarea = document.getElementById('msgTemplate');
+      const start = textarea.selectionStart;
+      const end = textarea.selectionEnd;
+      const text = textarea.value;
+      textarea.value = text.substring(0, start) + token + text.substring(end);
+      textarea.focus();
+      textarea.selectionStart = textarea.selectionEnd = start + token.length;
+      saveState();
+      updateLivePreview();
     }
 
     function buildInviteLink(guestName) {
-      const rawBase = document.getElementById('baseUrl').value.trim();
-      const base = rawBase || 'https://pleasurein.my.id/romeo-juliet/';
+      const base = document.getElementById('baseUrl').value.trim() || 'https://gues.pleasurein.my.id/fahri-husni';
       const param = document.getElementById('paramKey').value || 'to';
       const encodedName = encodeURIComponent(guestName).replace(/%20/g, '+');
       const separator = base.includes('?') ? '&' : '?';
@@ -380,28 +669,35 @@ Terima kasih.</textarea>
 
     function buildMessage(guestName) {
       const tpl = document.getElementById('msgTemplate').value;
+      const couple = document.getElementById('coupleName').value.trim() || 'Fahri & Husni';
       const link = buildInviteLink(guestName);
       return tpl
         .replace(/\{\{nama\}\}/gi, guestName)
+        .replace(/\{\{pengantin\}\}/gi, couple)
         .replace(/\{\{link\}\}/gi, link);
     }
 
+    function buildWhatsAppDirectUrl(guest) {
+      const message = buildMessage(guest.name);
+      const encodedMsg = encodeURIComponent(message);
+      return guest.phone
+        ? `https://api.whatsapp.com/send?phone=${guest.phone}&text=${encodedMsg}`
+        : `https://api.whatsapp.com/send?text=${encodedMsg}`;
+    }
+
     function updateLivePreview() {
-      const previewEl = document.getElementById('livePreviewBox');
       const sampleName = state.guests.length > 0 ? state.guests[0].name : 'Budi Santoso & Keluarga';
-      previewEl.textContent = buildMessage(sampleName);
+      document.getElementById('livePreviewBox').textContent = buildMessage(sampleName);
     }
 
     function sendWhatsApp(id) {
       const guest = state.guests.find(g => g.id === id);
       if (!guest) return;
 
-      const message = buildMessage(guest.name);
-      const encodedMsg = encodeURIComponent(message);
-      const waUrl = guest.phone
-        ? `https://api.whatsapp.com/send?phone=${guest.phone}&text=${encodedMsg}`
-        : `https://api.whatsapp.com/send?text=${encodedMsg}`;
+      const fullMessage = buildMessage(guest.name);
+      copyTextFallback(fullMessage, `Teks lengkap untuk ${guest.name} tersalin & membuka WA...`);
 
+      const waUrl = buildWhatsAppDirectUrl(guest);
       guest.sent = true;
       saveState();
       renderGuests();
@@ -409,37 +705,24 @@ Terima kasih.</textarea>
       window.open(waUrl, '_blank', 'noopener,noreferrer');
     }
 
-    // Reliable fallback clipboard copy for iframe environments
-    function copyTextToClipboard(text, successMsg) {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand('copy');
-        showToast(successMsg);
-      } catch (err) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => showToast(successMsg));
-        }
-      }
-      document.body.removeChild(textarea);
-    }
-
-    function copyMessage(id) {
+    function copyFullMessage(id) {
       const guest = state.guests.find(g => g.id === id);
       if (!guest) return;
-      const message = buildMessage(guest.name);
-      copyTextToClipboard(message, `Pesan untuk ${guest.name} disalin`);
+      copyTextFallback(buildMessage(guest.name), `Pesan lengkap untuk ${guest.name} disalin!`);
     }
 
-    function copyLinkOnly(id) {
+    function copyInviteLinkOnly(id) {
       const guest = state.guests.find(g => g.id === id);
       if (!guest) return;
-      const link = buildInviteLink(guest.name);
-      copyTextToClipboard(link, `Link untuk ${guest.name} disalin`);
+      copyTextFallback(buildInviteLink(guest.name), `Link undangan ${guest.name} disalin!`);
+    }
+
+    function toggleSent(id) {
+      const guest = state.guests.find(g => g.id === id);
+      if (!guest) return;
+      guest.sent = !guest.sent;
+      saveState();
+      renderGuests();
     }
 
     function deleteGuest(id) {
@@ -447,13 +730,17 @@ Terima kasih.</textarea>
       saveState();
       updateLivePreview();
       renderGuests();
+      showToast('Tamu dihapus');
+    }
+
+    function resetAllSentStatus() {
+      state.guests.forEach(g => g.sent = false);
+      saveState();
+      renderGuests();
+      showToast('Semua status direset ke Belum');
     }
 
     function toggleConfirmClear(show) {
-      if (!state.guests.length) {
-        showToast('Daftar tamu sudah kosong');
-        return;
-      }
       const bar = document.getElementById('clearConfirmBar');
       if (typeof show === 'boolean') {
         bar.classList.toggle('hidden', !show);
@@ -471,97 +758,150 @@ Terima kasih.</textarea>
       showToast('Semua daftar tamu dihapus');
     }
 
+    function setStatusFilter(filter) {
+      currentStatusFilter = filter;
+      const map = {
+        all: 'filterAll',
+        pending: 'filterPending',
+        sent: 'filterSent'
+      };
+      Object.entries(map).forEach(([key, elId]) => {
+        const btn = document.getElementById(elId);
+        if (key === filter) {
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-sage-700 shadow-2xs cursor-pointer transition';
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-muted hover:text-ink cursor-pointer transition';
+        }
+      });
+      renderGuests();
+    }
+
     function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     function renderGuests() {
-      const listEl = document.getElementById('guestList');
-      const query = document.getElementById('searchInput').value.toLowerCase().trim();
-
       const total = state.guests.length;
       const sent = state.guests.filter(g => g.sent).length;
+      const pending = total - sent;
+
       document.getElementById('totalCount').textContent = total;
       document.getElementById('sentCount').textContent = sent;
-      document.getElementById('pendingCount').textContent = total - sent;
+      document.getElementById('pendingCount').textContent = pending;
 
-      const filtered = state.guests.filter(g => g.name.toLowerCase().includes(query));
+      const query = (document.getElementById('searchInput').value || '').toLowerCase().trim();
+      const filtered = state.guests.filter(g => {
+        const matchQuery = !query || g.name.toLowerCase().includes(query) || (g.phone && g.phone.includes(query));
+        const matchStatus =
+          currentStatusFilter === 'all' ||
+          (currentStatusFilter === 'sent' && g.sent) ||
+          (currentStatusFilter === 'pending' && !g.sent);
+        return matchQuery && matchStatus;
+      });
 
-      if (!filtered.length) {
-        listEl.innerHTML = `<div class="text-center py-8 px-4 text-muted text-sm">${
-          total === 0
-            ? 'Belum ada daftar tamu. Silakan masukkan nama tamu di langkah 2 atau klik <strong>Isi Contoh Tamu</strong>.'
-            : 'Nama tamu tidak ditemukan.'
-        }</div>`;
+      const listEl = document.getElementById('guestList');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-8 px-4 text-muted text-sm bg-sage-50/50 rounded-2xl border border-sage-500/10">
+            ${total === 0
+              ? 'Belum ada daftar tamu. Silakan <strong>Upload Sheet (.xlsx / .csv)</strong> atau pilih tab <strong>Ketik / Paste</strong> di langkah 2.'
+              : 'Tidak ada tamu yang cocok dengan pencarian/filter.'}
+          </div>
+        `;
         return;
       }
 
       listEl.innerHTML = filtered.map(g => {
-        const linkPreview = buildInviteLink(g.name);
+        const inviteLink = buildInviteLink(g.name);
         return `
-          <div class="rounded-2xl border p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition ${
-            g.sent ? 'bg-emerald-50/40 border-emerald-500/25' : 'bg-white border-sage-500/20'
-          }">
-            <div class="min-w-0 flex-1">
-              <div class="text-sm font-bold text-ink flex items-center gap-2 flex-wrap">
-                <span>${escapeHtml(g.name)}</span>
-                ${g.sent ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">✓ Terkirim</span>' : ''}
+          <div class="p-3.5 rounded-2xl border transition ${g.sent ? 'bg-emerald-50/50 border-emerald-200/80' : 'bg-white border-sage-500/20 hover:border-sage-500/40'}">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-bold text-sm text-ink truncate">${escapeHtml(g.name)}</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full ${g.sent ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">
+                    ${g.sent ? '✓ Terkirim' : 'Belum dikirim'}
+                  </span>
+                </div>
+                <div class="text-xs text-muted mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span>📱 ${g.phone ? escapeHtml(g.phone) : 'Pilih kontak manual di WA'}</span>
+                  <span class="truncate max-w-xs text-sage-600">${escapeHtml(inviteLink)}</span>
+                </div>
               </div>
-              <div class="text-xs text-muted truncate mt-0.5">
-                ${g.phone ? `<span class="font-medium text-sage-600">WA: +${g.phone}</span> • ` : ''}${escapeHtml(linkPreview)}
+
+              <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onclick="sendWhatsApp('${g.id}')"
+                  class="bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white text-xs font-bold px-3.5 py-2 rounded-xl shadow-2xs transition cursor-pointer flex items-center gap-1.5"
+                >
+                  <span>💬 Kirim WA</span>
+                </button>
+                <button
+                  type="button"
+                  onclick="copyFullMessage('${g.id}')"
+                  title="Salin seluruh teks pesan"
+                  class="bg-sage-50 hover:bg-sage-100 text-sage-700 border border-sage-500/20 text-xs font-semibold px-2.5 py-2 rounded-xl transition cursor-pointer"
+                >
+                  📋 Salin Teks
+                </button>
+                <button
+                  type="button"
+                  onclick="toggleSent('${g.id}')"
+                  title="Ubah status terkirim"
+                  class="bg-white hover:bg-sage-50 text-muted hover:text-ink border border-sage-500/20 text-xs font-semibold px-2.5 py-2 rounded-xl transition cursor-pointer"
+                >
+                  ${g.sent ? '↩️' : '✓'}
+                </button>
+                <button
+                  type="button"
+                  onclick="deleteGuest('${g.id}')"
+                  title="Hapus tamu"
+                  class="bg-white hover:bg-red-50 text-red-500 hover:text-red-700 border border-red-200/70 text-xs font-semibold px-2.5 py-2 rounded-xl transition cursor-pointer"
+                >
+                  ✕
+                </button>
               </div>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0 self-end sm:self-center">
-              <button
-                type="button"
-                title="Salin Link"
-                onclick="copyLinkOnly('${g.id}')"
-                class="w-9 h-9 rounded-xl bg-sage-50 hover:bg-sage-100 border border-sage-500/20 flex items-center justify-center text-sm transition cursor-pointer"
-              >🔗</button>
-              <button
-                type="button"
-                title="Salin Teks Lengkap"
-                onclick="copyMessage('${g.id}')"
-                class="w-9 h-9 rounded-xl bg-sage-50 hover:bg-sage-100 border border-sage-500/20 flex items-center justify-center text-sm transition cursor-pointer"
-              >📋</button>
-              <button
-                type="button"
-                onclick="sendWhatsApp('${g.id}')"
-                class="px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
-                  g.sent
-                    ? 'bg-slate-200 hover:bg-slate-300 text-slate-700'
-                    : 'bg-[#25D366] hover:bg-[#1da851] text-white shadow-sm'
-                }"
-              >
-                ${g.sent ? 'Kirim Ulang' : 'Kirim WA'}
-              </button>
-              <button
-                type="button"
-                title="Hapus"
-                onclick="deleteGuest('${g.id}')"
-                class="w-9 h-9 rounded-xl bg-sage-50 hover:bg-red-50 hover:text-red-600 border border-sage-500/20 flex items-center justify-center text-xs font-bold transition cursor-pointer"
-              >✕</button>
             </div>
           </div>
         `;
       }).join('');
     }
 
+    function copyTextFallback(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Gagal menyalin otomatis');
+      }
+      document.body.removeChild(ta);
+    }
+
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
-      el.classList.remove('opacity-0', 'translate-y-20');
-      el.classList.add('opacity-100', 'translate-y-0');
+      el.classList.remove('translate-y-20', 'opacity-0');
+      el.classList.add('translate-y-0', 'opacity-100');
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => {
-        el.classList.remove('opacity-100', 'translate-y-0');
-        el.classList.add('opacity-0', 'translate-y-20');
+        el.classList.remove('translate-y-0', 'opacity-100');
+        el.classList.add('translate-y-20', 'opacity-0');
       }, 2200);
     }
 
-    loadState();
+    window.addEventListener('DOMContentLoaded', loadState);
   </script>
 </body>
 </html>
