@@ -36,6 +36,16 @@
       }
     }
   </script>
+  <style>
+    .tut-step{display:block;width:100%;text-align:left;padding:5px 8px;border-radius:10px;cursor:pointer;transition:background .15s}
+    .tut-step:hover{background:#f2f6f3}
+    .tut-step b{color:#5f7a68}
+    .tut-step code{background:#f2f6f3;color:#35483b;font-weight:600;padding:0 4px;border-radius:4px;font-size:.92em}
+    .tut-sub{display:block;width:100%;text-align:left;padding:3px 8px;border-radius:8px;cursor:pointer}
+    .tut-sub:hover{background:#f2f6f3}
+    .tut-sub code{background:#f2f6f3;color:#35483b;font-weight:600;padding:0 4px;border-radius:4px;font-size:.92em}
+    .tut-time{float:right;margin-left:8px;font-size:10px;font-weight:700;color:#5f7a68;background:#e2ebe4;padding:1px 6px;border-radius:99px}
+  </style>
 </head>
 <body class="min-h-screen bg-gradient-to-br from-cream via-sage-50 to-sage-100 text-ink font-sans antialiased pb-24">
 
@@ -52,6 +62,52 @@
         Isi nama pengantin, link undangan, dan daftar tamu. Klik <strong>Kirim WA</strong> untuk otomatis menyalin seluruh teks pesan dan membuka WhatsApp.
       </p>
     </header>
+
+    <!-- TUTORIAL: Cara Pakai (bisa dilipat) -->
+    <section id="tutorialCard" class="bg-white/90 backdrop-blur-md border border-sage-500/20 rounded-2xl mb-4 shadow-sm overflow-hidden">
+      <button
+        type="button"
+        onclick="toggleTutorial()"
+        class="w-full flex items-center gap-3 px-4 py-3 text-left cursor-pointer hover:bg-sage-50/60 transition"
+        aria-controls="tutorialBody"
+        id="tutorialToggle"
+      >
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-sage-500 text-white text-xs shrink-0">▶</span>
+        <span class="flex-1 min-w-0">
+          <span class="block text-sm font-bold text-ink">Cara Pakai <span class="font-medium text-muted">· video 50 detik</span></span>
+          <span class="block text-xs text-muted truncate">Baru pertama kali? Lihat 5 langkah singkatnya dulu.</span>
+        </span>
+        <span id="tutorialChevron" class="text-muted text-xs font-semibold shrink-0 transition-transform">▾</span>
+      </button>
+
+      <div id="tutorialBody" class="hidden border-t border-sage-500/15 px-4 pt-3.5 pb-4">
+        <div class="flex flex-col sm:flex-row gap-4 sm:gap-5">
+          <video
+            id="tutorialVideo"
+            class="w-full max-w-[200px] mx-auto sm:mx-0 aspect-[9/16] rounded-xl bg-sage-100 shadow-sm shrink-0"
+            src="tutorial-sebar-undangan.mp4"
+            poster="tutorial-poster.jpg"
+            controls
+            playsinline
+            preload="none"
+          ></video>
+
+          <ol class="flex-1 flex flex-col gap-1 text-xs sm:text-[13px] text-muted leading-relaxed">
+            <li><button type="button" onclick="seekTutorial(4.4)" class="tut-step"><b>1.</b> <strong class="text-ink">Masukkan nama pengantin &amp; link undangan</strong> di langkah 1.<span class="tut-time">0:04</span></button></li>
+            <li><button type="button" onclick="seekTutorial(8.2)" class="tut-step"><b>2.</b> <strong class="text-ink">Atur pesan</strong> — sesuaikan template. <code>{{nama}}</code> otomatis jadi nama tiap tamu.<span class="tut-time">0:08</span></button></li>
+            <li>
+              <button type="button" onclick="seekTutorial(11.8)" class="tut-step"><b>3.</b> <strong class="text-ink">Isi daftar tamu</strong>, pilih salah satu:<span class="tut-time">0:11</span></button>
+              <div class="pl-7 pr-2 flex flex-col gap-0.5">
+                <button type="button" onclick="seekTutorial(11.8)" class="tut-sub">• <strong class="text-ink">Pakai Excel</strong> — download template, isi nama &amp; nomor <code>628...</code>, lalu upload.</button>
+                <button type="button" onclick="seekTutorial(27.3)" class="tut-sub">• <strong class="text-ink">Ketik manual</strong> — tab <em>Ketik / Paste</em>, tulis <code>Nama | 628...</code> per baris.<span class="tut-time">0:27</span></button>
+              </div>
+            </li>
+            <li><button type="button" onclick="seekTutorial(31.4)" class="tut-step"><b>4.</b> Klik <strong class="text-ink">+ Tambahkan ke Daftar Kirim</strong>. <span class="text-[11px]">(Upload Excel langsung masuk otomatis.)</span><span class="tut-time">0:31</span></button></li>
+            <li><button type="button" onclick="seekTutorial(33.9)" class="tut-step"><b>5.</b> Klik <strong class="text-ink">💬 Kirim WA</strong> untuk kirim lewat WhatsApp, atau <strong class="text-ink">📋 Salin Teks</strong> untuk kirim lewat media lain.<span class="tut-time">0:33</span></button></li>
+          </ol>
+        </div>
+      </div>
+    </section>
 
     <!-- STEP 1: Pengaturan Nama Pengantin, Link & Template -->
     <section class="bg-white/90 backdrop-blur-md border border-sage-500/20 rounded-2xl p-4 sm:p-5 mb-4 shadow-sm">
@@ -97,7 +153,7 @@
         <input
           type="url"
           id="baseUrl"
-          placeholder="https://gues.pleasurein.my.id/fahri-husni"
+          placeholder="https://guest.pleasurein.my.id/fahri-husni"
           class="w-full px-3.5 py-2.5 text-sm bg-white border border-sage-500/25 rounded-xl focus:outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-500/15 transition"
         />
       </div>
@@ -660,7 +716,7 @@ Wassalamu’alaikum Warahmatullahi Wabarakatuh</textarea>
     }
 
     function buildInviteLink(guestName) {
-      const base = document.getElementById('baseUrl').value.trim() || 'https://gues.pleasurein.my.id/fahri-husni';
+      const base = document.getElementById('baseUrl').value.trim() || 'https://guest.pleasurein.my.id/fahri-husni';
       const param = document.getElementById('paramKey').value || 'to';
       const encodedName = encodeURIComponent(guestName).replace(/%20/g, '+');
       const separator = base.includes('?') ? '&' : '?';
@@ -901,6 +957,30 @@ Wassalamu’alaikum Warahmatullahi Wabarakatuh</textarea>
       }, 2200);
     }
 
+    function setTutorialOpen(open) {
+      document.getElementById('tutorialBody').classList.toggle('hidden', !open);
+      document.getElementById('tutorialChevron').style.transform = open ? 'rotate(180deg)' : '';
+      document.getElementById('tutorialToggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (!open) document.getElementById('tutorialVideo').pause();
+    }
+
+    function toggleTutorial() {
+      const willOpen = document.getElementById('tutorialBody').classList.contains('hidden');
+      setTutorialOpen(willOpen);
+    }
+
+    function seekTutorial(sec) {
+      const v = document.getElementById('tutorialVideo');
+      const go = () => { v.currentTime = sec; v.play().catch(() => {}); };
+      if (v.readyState >= 1) go();
+      else { v.preload = 'auto'; v.addEventListener('loadedmetadata', go, { once: true }); v.load(); }
+    }
+
+    function initTutorial() {
+      setTutorialOpen(false); // selalu mulai dalam keadaan terlipat
+    }
+
+    window.addEventListener('DOMContentLoaded', initTutorial);
     window.addEventListener('DOMContentLoaded', loadState);
   </script>
 </body>
