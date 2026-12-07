@@ -85,12 +85,14 @@
           <video
             id="tutorialVideo"
             class="w-full max-w-[200px] mx-auto sm:mx-0 aspect-[9/16] rounded-xl bg-sage-100 shadow-sm shrink-0"
-            src="/tutorial-sebar-undangan.mp4"
-            poster="/tutorial-poster.jpg"
             controls
             playsinline
             preload="none"
-          ></video>
+          >
+            <!-- Browser mencoba lokasi pertama, kalau tidak ada lanjut ke lokasi berikutnya -->
+            <source src="/whatsapp-generator/tutorial-sebar-undangan.mp4" type="video/mp4" />
+            <source src="/tutorial-sebar-undangan.mp4" type="video/mp4" />
+          </video>
 
           <ol class="flex-1 flex flex-col gap-1 text-xs sm:text-[13px] text-muted leading-relaxed">
             <li><button type="button" onclick="seekTutorial(4.4)" class="tut-step"><b>1.</b> <strong class="text-ink">Masukkan nama pengantin &amp; link undangan</strong> di langkah 1.<span class="tut-time">0:04</span></button></li>
@@ -976,8 +978,22 @@ Wassalamu’alaikum Warahmatullahi Wabarakatuh</textarea>
       else { v.preload = 'auto'; v.addEventListener('loadedmetadata', go, { once: true }); v.load(); }
     }
 
+    function initTutorialPoster() {
+      // Cari gambar sampul di folder halaman ini dulu, lalu di folder paling atas situs
+      const v = document.getElementById('tutorialVideo');
+      const candidates = ['/whatsapp-generator/tutorial-poster.jpg', '/tutorial-poster.jpg'];
+      (function tryNext(i) {
+        if (i >= candidates.length) return;
+        const img = new Image();
+        img.onload = () => { v.poster = candidates[i]; };
+        img.onerror = () => tryNext(i + 1);
+        img.src = candidates[i];
+      })(0);
+    }
+
     function initTutorial() {
       setTutorialOpen(false); // selalu mulai dalam keadaan terlipat
+      initTutorialPoster();
     }
 
     window.addEventListener('DOMContentLoaded', initTutorial);
