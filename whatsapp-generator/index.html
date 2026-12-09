@@ -155,7 +155,7 @@
         <input
           type="url"
           id="baseUrl"
-          placeholder="https://guest.pleasurein.my.id/fahri-husni"
+          placeholder="https://hi.pleasurein.my.id/fahri-husni"
           class="w-full px-3.5 py-2.5 text-sm bg-white border border-sage-500/25 rounded-xl focus:outline-none focus:border-sage-500 focus:ring-2 focus:ring-sage-500/15 transition"
         />
       </div>
@@ -718,7 +718,7 @@ Wassalamu’alaikum Warahmatullahi Wabarakatuh</textarea>
     }
 
     function buildInviteLink(guestName) {
-      const base = document.getElementById('baseUrl').value.trim() || 'https://guest.pleasurein.my.id/fahri-husni';
+      const base = document.getElementById('baseUrl').value.trim() || 'https://hi.pleasurein.my.id/fahri-husni';
       const param = document.getElementById('paramKey').value || 'to';
       const encodedName = encodeURIComponent(guestName).replace(/%20/g, '+');
       const separator = base.includes('?') ? '&' : '?';
